@@ -28,3 +28,15 @@ Until then only platform-agnostic work proceeds (WP1–WP3 and the rule engine c
 - R-02: baseline only (no PTA layer present). `texture.src`, prototype artwork and token children unchanged. Rendering, cleanup and coexistence are still unproven.
 - R-04: `setFlag` with an inactive scope is rejected. Permission results need the stub in `tools/r04-probe/`.
 - Still waiting: R-01 source lines, R-02 cleanup and coexistence, R-04 two-client matrix, projectfu 5.0.0-rc.2 source (RQ-04).
+
+## R-04 probe results, run 1 (owned linked token)
+
+| Client | write | read | unset |
+| --- | --- | --- | --- |
+| GM (role 4) | ok | ok | ok |
+| Player, owner (role 1) | ok | ok | ok |
+
+- Only the writing client's console was captured, so two-client sync is not proven yet.
+- Flag deletion arrives in `updateToken` as `{"__$OPERATOR$__": "ForcedDeletion"}`.
+- Implication: native permission lets an owning player write this flag without any PTA grant. A PTA permission check in the UI cannot stop a direct `setFlag`.
+- Still to test: owned unlinked, observer, non-owner, cross-client `received` lines.
