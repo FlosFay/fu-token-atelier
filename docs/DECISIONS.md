@@ -40,3 +40,6 @@ Until then only platform-agnostic work proceeds (WP1–WP3 and the rule engine c
 - Flag deletion arrives in `updateToken` as `{"__$OPERATOR$__": "ForcedDeletion"}`.
 - Implication: native permission lets an owning player write this flag without any PTA grant. A PTA permission check in the UI cannot stop a direct `setFlag`.
 - Still to test: owned unlinked, observer, non-owner, cross-client `received` lines.
+
+Run 2: Player (role 1) writing a linked token they do not own (`isOwner: false`) is rejected by Foundry:
+`User <name> lacks permission to update Token [..] in parent Scene [..]`. The flag stays unset.
