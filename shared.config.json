@@ -1,0 +1,7 @@
+{
+  "module": "prismatic-token-atelier",
+  "selector": ".pta-root",
+  "version": "0.1.0",
+  "out": "styles/shared/tokens.css",
+  "overrides": {}
+}
