@@ -45,3 +45,11 @@ Run 2: Player (role 1) writing a linked token they do not own (`isOwner: false`)
 `User <name> lacks permission to update Token [..] in parent Scene [..]`. The flag stays unset.
 
 Run 3: Player (role 1) writing their own unlinked token (`linked: false`, `isOwner: true`) succeeds. GM-side receipt not captured yet.
+
+Run 3, GM side: the GM client received the Player's write (same eventId), so Player -> GM sync works.
+
+### Recommendation for OD-4 (awaiting owner approval)
+
+A: direct Token flag updates. Verified: owner writes succeed (linked and unlinked), non-owner writes are rejected, Player -> GM sync works.
+Limit: the PTA per-token permission is then enforced by the module UI only; an owning player can still call `setFlag`.
+Not captured: GM -> Player receipt, Observer case.
