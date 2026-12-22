@@ -1,0 +1,6 @@
+{
+  "name": "prismatic-token-atelier",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
