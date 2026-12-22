@@ -43,3 +43,5 @@ Until then only platform-agnostic work proceeds (WP1–WP3 and the rule engine c
 
 Run 2: Player (role 1) writing a linked token they do not own (`isOwner: false`) is rejected by Foundry:
 `User <name> lacks permission to update Token [..] in parent Scene [..]`. The flag stays unset.
+
+Run 3: Player (role 1) writing their own unlinked token (`linked: false`, `isOwner: true`) succeeds. GM-side receipt not captured yet.
