@@ -21,3 +21,10 @@ Waiting for reviewed V14 source and runtime evidence:
 
 Until then only platform-agnostic work proceeds (WP1–WP3 and the rule engine core are done).
 `canEditToken` is the PTA policy layer only; native Foundry permission checks are not implemented yet.
+
+## Research update (second report, 2026-12-22)
+
+- R-01: `renderTokenHUD` works on 14.364 (root is a FORM, token UUID available). `closeTokenHUD` gives a null UUID, so teardown is bound at render time (`scripts/core/hud-session.js`).
+- R-02: baseline only (no PTA layer present). `texture.src`, prototype artwork and token children unchanged. Rendering, cleanup and coexistence are still unproven.
+- R-04: `setFlag` with an inactive scope is rejected. Permission results need the stub in `tools/r04-probe/`.
+- Still waiting: R-01 source lines, R-02 cleanup and coexistence, R-04 two-client matrix, projectfu 5.0.0-rc.2 source (RQ-04).

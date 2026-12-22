@@ -1,0 +1,8 @@
+{
+  "id": "prismatic-token-atelier",
+  "title": "PTA R-04 Probe (test world only)",
+  "description": "Temporary stub that activates the flag scope for the R-04 permission tests. Not the real module.",
+  "version": "0.0.1",
+  "compatibility": { "minimum": "14", "verified": "14.364" },
+  "esmodules": ["probe.js"]
+}
