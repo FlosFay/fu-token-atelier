@@ -53,7 +53,15 @@ export function validateRule(r) {
   else for (const a of r.actions) {
     if (!C.ACTIONS.includes(a?.type)) errors.push("unknown action type");
     if (a?.channel !== undefined && !C.CHANNELS.includes(a.channel)) errors.push("unknown channel");
-    if (a?.type === "CHANGE_APPEARANCE" && !isText(a.profileId)) errors.push("profileId is required");
+    const target = C.ACTION_TARGET[a?.type];
+    if (target && !isText(a[target])) errors.push(`${a.type}: ${target} is required`);
+    const channel = a?.channel ?? C.DEFAULT_CHANNEL[a?.type];
+    if (C.DEFAULT_CHANNEL[a?.type] === "BASE" && channel !== "BASE") errors.push(`${a.type} must use BASE`);
+    if (C.DEFAULT_CHANNEL[a?.type] !== "BASE" && channel === "BASE") errors.push(`${a.type} cannot use BASE`);
+    // A lasting visual with no condition could never be removed again.
+    if (channel && channel !== "REACTION" && r.conditions?.items?.length === 0) {
+      errors.push(`${a.type}: a lasting visual needs at least one condition`);
+    }
   }
   if (r.hysteresis != null &&
       !(C.COMPARATORS.includes(r.hysteresis.exitOp) && isNumber(r.hysteresis.exitValue))) {
