@@ -1,0 +1,21 @@
+/* Prismatic Reflections: navy glass, prismatic hairline, pastel accents, soft motion. */
+.application.pta-editor {
+  --pta-navy: rgba(16, 20, 48, 0.94);
+  --pta-ink: #e9ecff;
+  --pta-prism: linear-gradient(120deg, #9fc4ff, #c3b2ff, #ffc9b0, #b5f0d8, #9fc4ff);
+  background: linear-gradient(var(--pta-navy), var(--pta-navy)) padding-box, var(--pta-prism) border-box;
+  border: 1px solid transparent;
+  color: var(--pta-ink);
+}
+.pta-editor .pta-body { display: flex; flex-direction: column; gap: 6px; color: var(--pta-ink); }
+.pta-editor .pta-name { margin: 0; font-family: Georgia, serif; font-size: 1.15em; letter-spacing: 0.04em; }
+.pta-editor label { color: #c3b2ff; letter-spacing: 0.08em; }
+.pta-editor .pta-row { display: flex; gap: 6px; align-items: center; }
+.pta-editor .pta-row input { flex: 1; min-width: 0; }
+.pta-editor .pta-row button { flex: 0 0 auto; width: auto; }
+.pta-editor .pta-buttons { justify-content: flex-end; margin-top: 8px; }
+.pta-editor .pta-check { display: flex; gap: 6px; align-items: center; letter-spacing: 0; }
+.pta-editor button { transition: box-shadow 0.25s, filter 0.25s; }
+.pta-editor button:hover { box-shadow: 0 0 8px #9fc4ff; }
+.pta-editor .pta-primary { background: var(--pta-prism); color: #101430; border: none; }
+@media (prefers-reduced-motion: reduce) { .pta-editor button { transition: none; } }

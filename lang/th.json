@@ -1,0 +1,15 @@
+{
+  "PTA.Editor.Title": "Token Atelier",
+  "PTA.Editor.frame": "กรอบ (Frame)",
+  "PTA.Editor.overlay": "ภาพซ้อน (Overlay)",
+  "PTA.Editor.PathHint": "ที่อยู่ไฟล์ภาพ",
+  "PTA.Editor.Browse": "เลือกไฟล์",
+  "PTA.Editor.Opacity": "ความทึบ",
+  "PTA.Editor.AllowOwner": "ให้เจ้าของ Token นี้แก้ไขได้",
+  "PTA.Editor.Clear": "ล้างรูป",
+  "PTA.Editor.Save": "บันทึก",
+  "PTA.Saved": "บันทึกแล้ว",
+  "PTA.Error.Denied": "คุณไม่มีสิทธิ์แก้ไข Token นี้",
+  "PTA.Error.Unreadable": "อ่านข้อมูลที่บันทึกไว้บน Token นี้ไม่ได้ จึงไม่แก้ไขอะไร",
+  "PTA.Error.NotImage": "รองรับเฉพาะไฟล์ภาพ (png, webp, jpg, gif, svg, avif)"
+}

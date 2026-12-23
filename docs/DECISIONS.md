@@ -88,3 +88,11 @@ Not captured: GM -> Player receipt, Observer case.
 - ATL's own effect (`ATL.light.dim` = 20): no light seen, even in a dark scene. ATL did run `applyEffects` and update the TokenDocument, with v14 compatibility warnings (ACTIVE_EFFECT_MODES, legacy `-=dim` key).
 - Cause unknown; not attributed to PTA (the probe writes no documents). Not checked: `token.document.light.dim` value, and the same test with the probe disabled.
 - Do not claim ATL support on v14.
+
+## IMPLEMENTATION DECISION — M1 CONDITIONAL RELEASE (owner, 2026-12-23, reviewed 6023b60)
+
+- APPROVED, conditional. Target Foundry 14.364 / Project FU 5.0.0-rc.2.
+- Permission: Option A (direct Token flag writes). Non-GM may edit only an owned token with an explicit GM grant. Accepted limitation: an owner can change the flag outside the PTA Editor; the policy is not a server-enforced boundary. No socket mediation in this phase.
+- Scope: Token HUD entry, Editor window, Frame/Overlay module-owned layers, rotation/movement/visibility/cleanup, per-token config and permission. No artwork replacement.
+- Research: R-02 accepted for Frame/Overlay scope. ATL layer coexistence PASS; ATL lighting is a separate unresolved issue (no full ATL v14 claim). KCTG Token Rings untested.
+- M1 is NOT COMPLETE until the implementation and test results are reviewed. Plan and remaining checks: M1-PLAN.md.

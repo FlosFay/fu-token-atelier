@@ -1,0 +1,15 @@
+{
+  "PTA.Editor.Title": "Token Atelier",
+  "PTA.Editor.frame": "Frame",
+  "PTA.Editor.overlay": "Overlay",
+  "PTA.Editor.PathHint": "Image path",
+  "PTA.Editor.Browse": "Browse",
+  "PTA.Editor.Opacity": "Opacity",
+  "PTA.Editor.AllowOwner": "Allow this token's owner to edit",
+  "PTA.Editor.Clear": "Clear images",
+  "PTA.Editor.Save": "Save",
+  "PTA.Saved": "Saved",
+  "PTA.Error.Denied": "You do not have permission to edit this token.",
+  "PTA.Error.Unreadable": "The saved data on this token cannot be read. It was left unchanged.",
+  "PTA.Error.NotImage": "Only image files are supported (png, webp, jpg, gif, svg, avif)."
+}
