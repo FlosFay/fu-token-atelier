@@ -53,3 +53,10 @@ Run 3, GM side: the GM client received the Player's write (same eventId), so Pla
 A: direct Token flag updates. Verified: owner writes succeed (linked and unlinked), non-owner writes are rejected, Player -> GM sync works.
 Limit: the PTA per-token permission is then enforced by the module UI only; an owning player can still call `setFlag`.
 Not captured: GM -> Player receipt, Observer case.
+
+## R-02 probe run 1 (v0.0.1, Foundry 14.364)
+
+- Layer is a child of the Token placeable: it follows movement, but does **not** follow rotation or the hidden (dimmed) state in the GM view.
+- Redraw: 14 tokens, alive 14, orphaned 0, duplicated 0. After a scene switch: 2 tokens, alive 2, orphaned 0, duplicated 0.
+- Not yet captured: `off` (alive 0), player view of hidden tokens, coexistence with other modules.
+- Consequence: PTA must sync rotation/visibility itself. v0.0.2 does this on `refreshToken` (unverified until run).

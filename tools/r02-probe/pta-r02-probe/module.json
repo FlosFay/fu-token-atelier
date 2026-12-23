@@ -2,7 +2,7 @@
   "id": "pta-r02-probe",
   "title": "PTA R-02 Probe (test world only)",
   "description": "Adds a small square to every token to test drawing and cleanup. Changes no documents.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "compatibility": { "minimum": "14", "verified": "14.364" },
   "esmodules": ["probe.js"]
 }

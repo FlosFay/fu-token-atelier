@@ -6,14 +6,29 @@ let enabled = false;
 const log = (label, data) => console.log(`PTA-R02 ${label} ${JSON.stringify(data)}`);
 const own = (token) => token.children.filter((c) => c.name === NAME);
 
+// The square is a child of the placeable, so it follows position only (observed
+// in Foundry). Rotation and hidden state are copied from the document here.
+function sync(token) {
+  for (const layer of own(token)) {
+    const doc = token.document;
+    const w = token.w ?? doc.width * canvas.grid.size;
+    const h = token.h ?? doc.height * canvas.grid.size;
+    layer.position.set(w / 2, h / 2);
+    layer.angle = doc.rotation;
+    layer.alpha = doc.hidden ? 0.4 : 1;
+  }
+}
+
 function attach(token) {
   if (!enabled || own(token).length) return;
   const square = new PIXI.Sprite(PIXI.Texture.WHITE);
   square.name = NAME;
   square.tint = 0xff33cc;
   square.width = square.height = 30;
+  square.anchor.set(0.5, 1.5); // above the centre, so rotation is visible
   token.addChild(square);
   layers.add(square);
+  sync(token);
 }
 
 function detach(token) {
@@ -40,6 +55,7 @@ function report(label = "report") {
 
 Hooks.on("drawToken", attach);
 Hooks.on("destroyToken", detach);
+Hooks.on("refreshToken", sync);
 Hooks.on("canvasTearDown", () => setTimeout(() => report("after-teardown"), 0));
 Hooks.on("canvasReady", () => setTimeout(() => report("canvas-ready"), 500));
 
