@@ -81,3 +81,10 @@ Not captured: GM -> Player receipt, Observer case.
 - token-layers: no errors; the PTA square always draws above token-layers layers. PASS. Draw order between the two is not configurable yet.
 - kctg-token-rings: not tested (user: no direct effect on the Token).
 - ATL: not tested. Decision 1 requires it before this item closes.
+
+## R-02 coexistence: ATL 1.1.1 (user test)
+
+- PTA layer with ATL active: still rotates and works normally; no red errors. Layer coexistence PASS.
+- ATL's own effect (`ATL.light.dim` = 20): no light seen, even in a dark scene. ATL did run `applyEffects` and update the TokenDocument, with v14 compatibility warnings (ACTIVE_EFFECT_MODES, legacy `-=dim` key).
+- Cause unknown; not attributed to PTA (the probe writes no documents). Not checked: `token.document.light.dim` value, and the same test with the probe disabled.
+- Do not claim ATL support on v14.
