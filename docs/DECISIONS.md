@@ -101,3 +101,9 @@ Not captured: GM -> Player receipt, Observer case.
 
 - Frame drew behind the Token artwork (FAIL). Move, rotate, hide, resize follow correctly (PASS).
 - 0.1.1 inserts layers below the status icons/bars/label instead of at index 0. Awaiting retest.
+
+## M1 test run 2 (build 0.1.1, user) — PASS
+
+- Frame and Overlay draw above the Token artwork without covering the HP bar.
+- Still present after F5 reload.
+- Remaining: M1-PLAN items 4 (scene switch, two tokens), 5, 6, 7-11.
