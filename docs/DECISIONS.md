@@ -60,3 +60,9 @@ Not captured: GM -> Player receipt, Observer case.
 - Redraw: 14 tokens, alive 14, orphaned 0, duplicated 0. After a scene switch: 2 tokens, alive 2, orphaned 0, duplicated 0.
 - Not yet captured: `off` (alive 0), player view of hidden tokens, coexistence with other modules.
 - Consequence: PTA must sync rotation/visibility itself. v0.0.2 does this on `refreshToken` (unverified until run).
+
+## R-02 probe run 2 (v0.0.2) — baseline PASS
+
+- Layer rotates with the Token, dims when hidden; a player client does not see the layer of a hidden Token.
+- `off`: alive 0, orphaned 0, duplicated 0.
+- Still open: coexistence with other modules (one at a time), artwork (mesh) replacement.
