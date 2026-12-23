@@ -66,3 +66,10 @@ Not captured: GM -> Player receipt, Observer case.
 - Layer rotates with the Token, dims when hidden; a player client does not see the layer of a hidden Token.
 - `off`: alive 0, orphaned 0, duplicated 0.
 - Still open: coexistence with other modules (one at a time), artwork (mesh) replacement.
+
+## R-02 coexistence: tokenmagic (user test)
+
+- TransformFilter twist on the same Token: the PTA layer is not distorted or scaled; move/rotate/hide still work; after `off` alive 0, orphaned 0, duplicated 0.
+- Inference (unverified): the filter targets the Token artwork, not children of the placeable.
+- Design point: a PTA layer does not inherit other modules' effects. Fine for rings and markers; an artwork replacement would need separate verification.
+- Red console errors: not reported either way.
