@@ -9,9 +9,13 @@ Target: Foundry VTT 14.364, Project FU 5.0.0-rc.2
 | OD-3 | Inactive modules may be enabled in a separate test world only: baseline, one at a time, then combinations. Testing does not imply support. |
 | OD-4 | A player may edit their own unlinked Token only if the GM enables it for that Token. Actor ownership alone is not enough; native Foundry permissions are preserved. |
 
-Pending: update mechanism for OD-4 — (A) direct Token flag updates or (B) GM-mediated validated requests. Decide after the 2-client test.
+Update mechanism for OD-4: **A, direct Token flag updates** (approved 2026-12-23).
 
-## M1 gate: BLOCKED
+## M1 gate: ACCEPTED (2026-12-24)
+
+Build 0.1.1, code commit `b96922d`: accepted for the M1 scope. M1 is not marked COMPLETE until the closeout documents are reviewed. See "M1 acceptance" at the end.
+
+### History: gate was BLOCKED (2026-12-22)
 
 Waiting for reviewed V14 source and runtime evidence:
 
@@ -48,7 +52,7 @@ Run 3: Player (role 1) writing their own unlinked token (`linked: false`, `isOwn
 
 Run 3, GM side: the GM client received the Player's write (same eventId), so Player -> GM sync works.
 
-### Recommendation for OD-4 (awaiting owner approval)
+### Recommendation for OD-4 (approved 2026-12-23)
 
 A: direct Token flag updates. Verified: owner writes succeed (linked and unlinked), non-owner writes are rejected, Player -> GM sync works.
 Limit: the PTA per-token permission is then enforced by the module UI only; an owning player can still call `setFlag`.
@@ -119,3 +123,18 @@ Not captured: GM -> Player receipt, Observer case.
 ## M1 test run 4 (user) — PASS
 
 Player save -> GM update; two tokens + scene switch; hidden frame invisible to player; one HUD button; clear; delete closes Editor; disabling the module leaves token art unchanged. M1 submitted for review.
+
+## M1 acceptance (owner, 2026-12-24)
+
+- Build 0.1.1, code commit `b96922d`: acceptance PASSED for the M1 scope.
+- Option A (direct Token flag writes) remains the approved mechanism.
+- Accepted limitation: a token owner can write the flag outside PTA; the per-token policy is not a server-enforced boundary.
+- Runtime results and unit tests (34/34, mocked) are recorded separately in M1-PLAN.md.
+
+### Known limitations / deferred verification (not passed)
+
+- ATL lighting on V14: not working, cause unknown. ATL V14 compatibility not confirmed.
+- KCTG Token Rings: untested.
+- tokenmagic, visage, token-layers, ATL: probe-only coexistence tests, not the real build.
+- Some APIs have no source evidence although related behaviour passed at runtime (list in M1-PLAN.md).
+- Still images only, one Frame and one Overlay, no Actor Preset UI.
