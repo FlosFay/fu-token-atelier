@@ -107,3 +107,11 @@ Not captured: GM -> Player receipt, Observer case.
 - Frame and Overlay draw above the Token artwork without covering the HP bar.
 - Still present after F5 reload.
 - Remaining: M1-PLAN items 4 (scene switch, two tokens), 5, 6, 7-11.
+
+## M1 test run 3 (0.1.1, two clients, user) — PASS
+
+1. GM -> Player flag sync without reload, no errors.
+2. Owner without grant: no button.
+3. Owner with grant: button appears without reload. (Player save -> GM update not stated explicitly.)
+4. Grant revoked while the Editor was open: save refused.
+5. Observer cannot open the Token HUD at all (Foundry's own permission), so no PTA entry point.
