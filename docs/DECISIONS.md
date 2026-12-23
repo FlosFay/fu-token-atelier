@@ -73,3 +73,11 @@ Not captured: GM -> Player receipt, Observer case.
 - Inference (unverified): the filter targets the Token artwork, not children of the placeable.
 - Design point: a PTA layer does not inherit other modules' effects. Fine for rings and markers; an artwork replacement would need separate verification.
 - Red console errors: not reported either way.
+
+## R-02 coexistence: visage, token-layers (user test)
+
+- No red console errors in the coexistence tests (including tokenmagic).
+- visage: layer unaffected while visage features are used. PASS.
+- token-layers: no errors; the PTA square always draws above token-layers layers. PASS. Draw order between the two is not configurable yet.
+- kctg-token-rings: not tested (user: no direct effect on the Token).
+- ATL: not tested. Decision 1 requires it before this item closes.
