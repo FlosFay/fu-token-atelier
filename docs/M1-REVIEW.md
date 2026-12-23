@@ -1,7 +1,7 @@
-# M1 ส่งตรวจรับ — Prismatic Token Atelier
+# M1 ตรวจรับ — Prismatic Token Atelier
 
 - Build 0.1.1 (โค้ด commit `b96922d`), Foundry VTT 14.364, โลกทดสอบ, ทดสอบโดยเจ้าของโปรเจกต์ (GM + client ผู้เล่น)
-- สถานะ: **รอตรวจรับ — ยังไม่ประกาศ M1 COMPLETE**
+- สถานะ: **ACCEPTED** — ตรวจผล implementation และเอกสารปิดงานแล้ว (2026-12-24) ข้อจำกัดด้านล่างยังคงอยู่
 
 ## ผลทดสอบใน Foundry: ผ่าน
 | หัวข้อ | ผล |

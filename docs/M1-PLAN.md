@@ -1,6 +1,6 @@
 # M1 implementation plan (conditional release)
 
-Status: Build 0.1.1 (code commit `b96922d`) passed acceptance for the M1 scope. Documentation closeout awaiting review. M1 not yet marked complete.
+Status: **M1 COMPLETE**. Acceptance passed: Build 0.1.1 (code commit `b96922d`) and the closeout documents were reviewed (2026-12-24). Known limitations below remain.
 
 ## Built
 | Part | File |
