@@ -14,7 +14,7 @@ Status: build 0.1.0 written, tested with mocks only. **Not yet run in Foundry. M
 Limits: still images only; one Frame and one Overlay per token; one shared opacity; no Actor preset / global inheritance in the UI yet; square grid assumed for size; no scale or offset control.
 
 ## APIs used without source or runtime evidence
-`PIXI.Assets.load`, `foundry.applications.api.ApplicationV2` and `foundry.applications.apps.FilePicker` namespace paths, `.col.left` in the HUD template (falls back to the HUD root), `TokenDocument.lockRotation`, `token.w/h`, layer order with `addChildAt(0)` against artwork and bars.
+`PIXI.Assets.load`, `foundry.applications.api.ApplicationV2` and `foundry.applications.apps.FilePicker` namespace paths, `.col.left` in the HUD template (falls back to the HUD root), `TokenDocument.lockRotation`, `token.w/h`, layer order (inserted before `token.effects/bars/tooltip/nameplate`, else on top).
 
 ## Test checklist (isolated test world)
 Remove `tools/r04-probe` (same module id) and disable `pta-r02-probe` first.

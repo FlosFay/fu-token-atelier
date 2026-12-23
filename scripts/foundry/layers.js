@@ -18,6 +18,17 @@ export function createLayerRenderer({ readAppearance, loadTexture, makeSprite, g
     }
   }
 
+  /**
+   * Just under the token's status icons, bars and label; on top if none of them is found.
+   * Index 0 put the layer behind the artwork in Foundry 14.364.
+   */
+  function insertionIndex(token) {
+    const found = [token.effects, token.bars, token.tooltip, token.nameplate]
+      .map((child) => token.children.indexOf(child))
+      .filter((i) => i >= 0);
+    return found.length ? Math.min(...found) : token.children.length;
+  }
+
   /** A child of the placeable follows position only, so copy rotation, size and hidden state. */
   function sync(token) {
     const doc = token.document;
@@ -47,7 +58,7 @@ export function createLayerRenderer({ readAppearance, loadTexture, makeSprite, g
       }
     }));
     if (token.destroyed || generation.get(token) !== ticket) return;
-    let index = 0; // below the token's own bars, border and nameplate
+    let index = insertionIndex(token);
     wanted.forEach((kind, i) => {
       if (!textures[i]) return;
       const sprite = makeSprite(textures[i]);

@@ -44,22 +44,28 @@ const renderer = (loadTexture = async (p) => p) => createLayerRenderer({
   readAppearance: (doc) => doc.look, loadTexture, makeSprite: sprite, gridSize: () => 100
 });
 const names = (token) => token.children.map((c) => c.name);
-const token = (look) => { const t = fakeToken(); t.document.look = look; return t; };
+const token = (look) => {
+  const t = fakeToken();
+  t.document.look = look;
+  t.bars = t.children[0];
+  t.children.unshift({ name: "art" });
+  return t;
+};
 const both = { frame: "f.png", overlay: "o.png", opacity: 0.5 };
 
-test("layers sit under core children, follow the document, and never duplicate", async () => {
+test("layers sit above earlier children and under bars, follow the document, and never duplicate", async () => {
   const r = renderer();
   const t = token(both);
   await Promise.all([r.render(t), r.render(t)]);
   await r.render(t);
-  assert.deepEqual(names(t), ["pta-layer:overlay", "pta-layer:frame", "bars"]);
-  const [layer] = t.children;
+  assert.deepEqual(names(t), ["art", "pta-layer:overlay", "pta-layer:frame", "bars"]);
+  const layer = t.children[1];
   assert.deepEqual([layer.width, layer.height, layer.angle, layer.alpha], [100, 200, 30, 0.5]);
   t.document.hidden = true;
   r.sync(t);
   assert.equal(layer.alpha, 0.2);
   r.clear(t);
-  assert.deepEqual(names(t), ["bars"]);
+  assert.deepEqual(names(t), ["art", "bars"]);
 });
 
 test("a late load is dropped after clear or destroy; a bad file skips only its layer", async () => {
@@ -70,12 +76,12 @@ test("a late load is dropped after clear or destroy; a bad file skips only its l
   slow.clear(t);
   release("tex");
   await pending;
-  assert.deepEqual(names(t), ["bars"]);
+  assert.deepEqual(names(t), ["art", "bars"]);
 
   const partial = renderer(async (p) => { if (p === "f.png") throw new Error("404"); return p; });
   const u = token(both);
   await partial.render(u);
-  assert.deepEqual(names(u), ["pta-layer:overlay", "bars"]);
+  assert.deepEqual(names(u), ["art", "pta-layer:overlay", "bars"]);
 });
 
 test("tokens keep independent layers", async () => {
@@ -83,6 +89,6 @@ test("tokens keep independent layers", async () => {
   const a = token(both), b = token(null);
   await r.render(a);
   await r.render(b);
-  assert.deepEqual(names(b), ["bars"]);
-  assert.equal(a.children.length, 3);
+  assert.deepEqual(names(b), ["art", "bars"]);
+  assert.equal(a.children.length, 4);
 });

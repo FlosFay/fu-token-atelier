@@ -2,7 +2,7 @@
   "id": "prismatic-token-atelier",
   "title": "Prismatic Token Atelier",
   "description": "Frames and overlays for tokens, without changing the original artwork. M1 test build.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "compatibility": {
     "minimum": "14",
     "maximum": "14"

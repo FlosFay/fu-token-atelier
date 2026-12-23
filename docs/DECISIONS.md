@@ -96,3 +96,8 @@ Not captured: GM -> Player receipt, Observer case.
 - Scope: Token HUD entry, Editor window, Frame/Overlay module-owned layers, rotation/movement/visibility/cleanup, per-token config and permission. No artwork replacement.
 - Research: R-02 accepted for Frame/Overlay scope. ATL layer coexistence PASS; ATL lighting is a separate unresolved issue (no full ATL v14 claim). KCTG Token Rings untested.
 - M1 is NOT COMPLETE until the implementation and test results are reviewed. Plan and remaining checks: M1-PLAN.md.
+
+## M1 test run 1 (build 0.1.0, user)
+
+- Frame drew behind the Token artwork (FAIL). Move, rotate, hide, resize follow correctly (PASS).
+- 0.1.1 inserts layers below the status icons/bars/label instead of at index 0. Awaiting retest.
