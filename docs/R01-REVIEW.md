@@ -21,3 +21,12 @@ Line numbers refer to the installed build. Foundry source itself is not stored i
 
 ## Not covered yet
 - `BasePlaceableHUD` (why the UUID is gone on close) and `Token` / `PlaceableObject` rendering and destroy paths (needed for R-02). Run `tools/find-source-macro.js`.
+
+# R-02 source findings (`PlaceableObject` 54311-55930, `BasePlaceableHUD` 97068-97473)
+
+- `draw()` calls `_clear()`, which removes and destroys **all** children. A PTA layer must be re-added on `drawToken`, and no reference or ticker may outlive the destroyed layer.
+- `draw()` also closes the HUD when it is bound to that object.
+- `destroy()` fires `destroyToken` (`destroy{documentName}`) before the PIXI destroy.
+- Incremental updates fire `refreshToken(object, flags)`.
+- HUD close: `_onClose` clears the bound object before `closeTokenHUD` runs. This explains the null UUID.
+- The `Token` class itself was not captured, so artwork (mesh) replacement is still unverified.
