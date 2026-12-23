@@ -49,7 +49,7 @@ Actor presets and global defaults in Foundry; preset management UI; scale/offset
 
 | Item | Why it matters |
 | --- | --- |
-| Which user roles can write a world setting | Preset ownership design (M2-DESIGN §3) |
+| World setting write enforcement, player read, change propagation (documented default permission: Assistant GM, M2-DESIGN §1) | Preset ownership design (gate V1) |
 | Whether actor/prototype-token flags copy to newly placed tokens as expected | Preset and permission behaviour |
 | Actor reference for unlinked tokens (`actor.id` vs synthetic actor) | Preset assignment key |
 | `TokenDocument.lockRotation`, `.col.left`, `FilePicker` Browse | No source or separate runtime evidence |
@@ -87,6 +87,7 @@ Two behaviours that constrain M2, both reproduced in Node during this audit:
 | T6 | Engine memory (hysteresis, activation order, ONCE) is per client and lost on reload | `engine.js` | Clients can diverge |
 | T7 | Image check is by file extension only | `token-appearance.js` | Extension-less or wildcard paths are rejected; a broken file is accepted |
 | T8 | Duplicating a token copies its flags, including the owner grant | Foundry document copy (assumed, not tested) | Grant may spread unnoticed |
+| T9 | Saving over a `DISABLED` or `INHERIT` profile adds a second profile (reproduced in Node) | `token-appearance.js` `applyEdit` | Build 0.1.1 cannot safely handle such entries; M2 must not write them (M2-DESIGN §4, §6) |
 
 ## 8. Dependencies and conflicts
 
