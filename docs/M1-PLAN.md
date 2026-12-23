@@ -1,6 +1,6 @@
 # M1 implementation plan (conditional release)
 
-Status: build 0.1.0 written, tested with mocks only. **Not yet run in Foundry. M1 not complete.**
+Status: build 0.1.1 passed the checklist; submitted for review (M1-REVIEW.md). M1 not complete.
 
 ## Built
 | Part | File |

@@ -115,3 +115,7 @@ Not captured: GM -> Player receipt, Observer case.
 3. Owner with grant: button appears without reload. (Player save -> GM update not stated explicitly.)
 4. Grant revoked while the Editor was open: save refused.
 5. Observer cannot open the Token HUD at all (Foundry's own permission), so no PTA entry point.
+
+## M1 test run 4 (user) — PASS
+
+Player save -> GM update; two tokens + scene switch; hidden frame invisible to player; one HUD button; clear; delete closes Editor; disabling the module leaves token art unchanged. M1 submitted for review.
