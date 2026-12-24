@@ -138,3 +138,9 @@ Player save -> GM update; two tokens + scene switch; hidden frame invisible to p
 - tokenmagic, visage, token-layers, ATL: probe-only coexistence tests, not the real build.
 - Some APIs have no source evidence although related behaviour passed at runtime (list in M1-PLAN.md).
 - Still images only, one Frame and one Overlay, no Actor Preset UI.
+
+## M2 approval (owner, 2026-12-24)
+
+- APPROVED: D-0 (design and roadmap revision 2), D-1, D-2, D-3, D-4, D-5 (File Picker only for players; no new external URLs; keep existing HTTPS), D-7, D-8. Wording: M2-DESIGN.md §12.
+- PENDING: D-6 (duplicated token and owner grant), after G1 testing.
+- Authorized work: M2.0 only. Stop for review before G1.

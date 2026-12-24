@@ -1,4 +1,4 @@
-# M2 Roadmap (proposal, revision 2 — not approved)
+# M2 Roadmap (revision 2 — approved 2026-12-24; D-6 pending)
 
 ## Execution order
 
@@ -12,7 +12,7 @@ Every step is reviewed on its own and keeps the M1 checklist (M1-PLAN.md) passin
 
 ## M2.0 — Safety net (mandatory)
 - **Scope:** committed tests for HUD, Editor, flags and hook wiring with hand-written Foundry fakes; compatibility fixtures for C1–C5 (M2-DESIGN §6); fix T1 (Editor and renderer pick the same profile).
-- **Depends on:** design approval.
+- **Depends on:** design approval (given). Implemented; awaiting review: M2.0-REPORT.md.
 - **Files:** `tests/`, `scripts/foundry/editor.js`, `scripts/appearance/token-appearance.js`.
 - **Acceptance:** behaviour unchanged; tests fail on a duplicated HUD button, a save without a grant, or lost unknown fields.
 - **Tests:** unit; short smoke test in Foundry.
@@ -66,5 +66,5 @@ Every step is reviewed on its own and keeps the M1 checklist (M1-PLAN.md) passin
 ## Deferred
 HP/status rules (Project FU research), reactions and animation (handoff M3), per-field inheritance, extra layers (schema v2), video, asset library and external sources, artwork replacement, socket-mediated permissions, shared design tokens from `claude/shared-source-phase1`.
 
-## Owner Approval Required
-Decisions D-0 to D-8 and blockers are listed in M2-DESIGN.md §12. Gates: V0 (G1) before M2.1, V2 before releasing M2.1, V1 before M2.2, V3 before M2.3, V4 before M2.5.
+## Owner decisions
+D-0 to D-5, D-7 and D-8 are approved; D-6 is pending until after G1 (M2-DESIGN.md §12). Each milestone still stops for review. Gates: V0 (G1) before M2.1, V2 before releasing M2.1, V1 before M2.2, V3 before M2.3, V4 before M2.5.

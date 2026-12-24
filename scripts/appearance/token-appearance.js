@@ -6,11 +6,13 @@ import { PERMISSIONS } from "../constants.js";
 const IMAGE = /\.(png|webp|jpe?g|gif|svg|avif)(\?.*)?$/i;
 export const isImagePath = (path) => typeof path === "string" && IMAGE.test(path.trim());
 
-const own = (config) => config.appearanceProfiles.find((p) => p.inherit !== "DISABLED" && p.inherit !== "INHERIT");
+/** The one profile the renderer draws and the Editor edits (audit T1). */
+export const selectProfile = (config) =>
+  config.appearanceProfiles.find((p) => p.inherit !== "DISABLED" && p.inherit !== "INHERIT");
 
 /** What should be drawn for this config, or null when there is nothing to draw. */
 export function readAppearance(config) {
-  const p = own(config);
+  const p = selectProfile(config);
   if (!p) return null;
   const frame = isImagePath(p.frame) ? p.frame.trim() : null;
   const overlay = isImagePath(p.overlay) ? p.overlay.trim() : null;
@@ -38,7 +40,7 @@ export function applyEdit(loaded, input, { isGM = false, isOwner = false } = {})
     overlay: path(input.overlay),
     opacity: Number.isFinite(number) ? Math.min(1, Math.max(0, number)) : 1
   };
-  const current = own(stored);
+  const current = selectProfile(stored);
   const next = current
     ? editProfile(stored, null, current.id, fields)
     : createProfile(stored, { name: "Token appearance", ...fields });

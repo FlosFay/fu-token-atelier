@@ -32,7 +32,8 @@ export function createProfile(config, fields, newId = createId) {
 export function editProfile(config, preset, id, changes) {
   const own = find(config.appearanceProfiles, id);
   const inherited = find(preset?.appearanceProfiles, id);
-  const base = own?.inherit === "OVERRIDE" ? own : inherited;
+  // A missing inherit mode means OVERRIDE, the same as in selectProfile and the config merge.
+  const base = own && (own.inherit ?? "OVERRIDE") === "OVERRIDE" ? own : inherited;
   if (!base) throw new Error(`Unknown profile: ${id}`);
   const next = { ...base, ...changes, id, inherit: "OVERRIDE" };
   if (inherited) next.sourceId = id;

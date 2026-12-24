@@ -4,6 +4,8 @@
 
 สถานะ: **M1 COMPLETE** — Build 0.1.1 (โค้ด `b96922d`) ผ่านการตรวจรับ
 
+Build 0.1.2 (M2.0: test และแก้ audit T1) รอตรวจรับ ดู `docs/M2.0-REPORT.md`
+
 Compatibility: Foundry VTT **V14** ทดสอบบน **14.364** (เป้าหมายใช้กับ Project FU 5.0.0-rc.2) ไม่รองรับ V13
 
 ## ความสามารถใน M1

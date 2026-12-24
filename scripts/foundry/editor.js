@@ -1,4 +1,5 @@
 import { canEditToken } from "../core/permissions.js";
+import { selectProfile } from "../appearance/token-appearance.js";
 import { readToken, saveToken, actorRights } from "./flags.js";
 
 const open = new Map(); // token uuid -> editor
@@ -38,7 +39,7 @@ function editorClass() {
     }
 
     async _renderHTML() {
-      const profile = readToken(this.doc).config.appearanceProfiles[0] ?? {};
+      const profile = selectProfile(readToken(this.doc).config) ?? {};
       const root = document.createElement("div");
       root.className = "pta-body";
       root.innerHTML = `

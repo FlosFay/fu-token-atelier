@@ -1,6 +1,6 @@
 # M2 Design Proposal — Prismatic Token Atelier (revision 2)
 
-Status: **proposal, not approved.** Nothing here is implemented. Sections are separated into confirmed facts (§1), proposed design (§2–§10), assumptions and verification gates (§11), and owner approval (§12).
+Status: **approved by the owner (2026-12-24)**, except D-6 which is pending (§12). Only M2.0 is being implemented. Sections are separated into confirmed facts (§1), design (§2–§10), assumptions and verification gates (§11), and owner decisions (§12). Approval of the design does not confirm any assumption in §11.
 
 ## 1. Confirmed facts
 
@@ -139,17 +139,14 @@ If C3 fails in Foundry, `transform` moves to its own flag key (`flags.<id>.adjus
 | Loading | Can this client decode it? | Preview `<img>`; canvas uses `PIXI.Assets.load` | An `<img>` can load where a WebGL texture cannot (e.g. cross-origin rules) |
 | Accessibility | Can **every** client load it? | Cannot be checked from one client | Renderer skips the layer and warns there |
 
-**D-5, "local path" (proposed definition)** — a relative path as returned by the server file picker: no URL scheme (`http:`, `https:`, `data:`, `blob:`, `file:`), not starting with `//` or `/`, no backslash, no `..` segment, allowed image extension.
+**D-5 (approved, replaces the earlier "local path" proposal; implement in M2.1):**
 
-| Case | Non-GM in Editor | GM in Editor |
-| --- | --- | --- |
-| Local path | accept | accept |
-| `http(s)` URL | reject; an unchanged value already set may be kept | accept with a notice that every client contacts that host |
-| Other scheme, `..`, wrong extension | reject with a field error | same |
+- Players choose server-hosted files through the Server File Picker only; no typed input for new values.
+- No new external URL input for players. An existing HTTPS URL is preserved when a player edits.
+- Open implementation point: hosting that returns `https` URLs from the picker must keep working, so a picker result cannot be rejected for its scheme alone.
+- GM input rules remain as proposed: relative paths and `http(s)` URLs accepted, other schemes rejected.
 
-Hosting that serves uploads as `https` URLs (S3 storage, some hosting services) would be blocked for players by this rule; the owner should know before approving (D-5).
-
-**This is not a security boundary.** An owner can write any string to the token flag outside PTA. The restriction only prevents mistakes in the Editor. Paths are only used as image sources and input values, never inserted as HTML.
+**This is not a security boundary.** An owner can write any string to the token flag outside PTA. Paths are only used as image sources and input values, never inserted as HTML.
 
 ## 8. Editor UX
 
@@ -201,18 +198,23 @@ The current engine keeps `active`, `fired` and hysteresis memory in each client.
 
 Also unconfirmed (not gating): `lockRotation`, hex/gridless sizing, `FilePicker` Browse reported separately, Project FU 5.0.0-rc.2 data paths (deferred work only). ATL lighting remains unresolved.
 
-## 12. Owner Approval Required
+## 12. Owner decisions (2026-12-24)
 
-| ID | Decision | Recommendation |
+### Approved
+| ID | Decision |
+| --- | --- |
+| D-0 | M2 design revision 2 and roadmap revision 2 |
+| D-1 | World settings hold the global library, presets and actor → preset assignments (gate V1 still applies) |
+| D-2 | Whole-appearance inheritance with Inherited, Custom and None |
+| D-3 | Transform offsets rotate with the token |
+| D-4 | Overlay registry in M2.5, before rules |
+| D-5 | Players pick server files through the File Picker; no new external URLs; existing HTTPS preserved (§7) |
+| D-7 | GM and explicitly permitted token owners may trigger manual states |
+| D-8 | Shared manual state lives in token flags |
+
+### Pending
+| ID | Question | When |
 | --- | --- | --- |
-| D-0 | Approve this design and the roadmap order | — |
-| D-1 | Presets and assignments in a world setting or actor flags | World setting, subject to V1 |
-| D-2 | Inherit whole appearance or per field | Whole |
-| D-3 | Offsets rotate with the token | Yes |
-| D-4 | Overlay registry before rules | Yes, inside M2.5 |
-| D-5 | Players limited to local paths in the Editor (§7, including the hosting caveat) | Yes, as input hygiene only |
-| D-6 | Duplicated token keeps the owner grant | Decide after G1 observation |
-| D-7 | Who may set manual states | GM and granted owners |
-| D-8 | Shared state in token flags | Yes, needed only for M2.5 |
+| D-6 | Does a duplicated token keep the owner grant? | Owner decides after G1 testing |
 
-**Blockers:** M2.3 by V3. M2.2 by V1. M2.5 by separate approval, V4 and D-4/D-7/D-8.
+**Blockers:** M2.2 by V1. M2.3 by V3. M2.5 by separate approval and V4.

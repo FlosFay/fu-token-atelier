@@ -79,7 +79,7 @@ Two behaviours that constrain M2, both reproduced in Node during this audit:
 
 | # | Debt | Where | Effect |
 | --- | --- | --- | --- |
-| T1 | Editor shows `appearanceProfiles[0]`; renderer picks the first profile not DISABLED/INHERIT | `editor.js` `_renderHTML`, `token-appearance.js` `own()` | Can disagree once inherit entries exist |
+| T1 | **Fixed in M2.0** (0.1.2). Was: Editor shows `appearanceProfiles[0]`; renderer picks the first profile not DISABLED/INHERIT | `editor.js` `_renderHTML`, `token-appearance.js` `own()` | Can disagree once inherit entries exist |
 | T2 | No "selected profile" concept | schema | Needed before a token can hold more than one |
 | T3 | `resolveConfig` merges by `sourceId ?? id`; the M1 profile has a random id and no `sourceId` | `config-resolver.js` | Used as is, a token profile would be **added beside** a preset profile, not override it |
 | T4 | HUD, Editor, flags and hook wiring have no committed tests | `scripts/foundry/`, `main.js` | Only `layers.js` is covered; the rest was checked with a throwaway mock |
